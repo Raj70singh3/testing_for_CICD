@@ -1,0 +1,171 @@
+<div class="thank-you-section" >
+    <div class="container-fluid mob-pad-l-r-0 tab-pad-l-r-0">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 mob-pad-l-r-0 tab-pad-l-r-0 renewal-ty" *ngIf ="groupRenewDetails != undefined ">
+            <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 column-padding ">
+                <div class="thank-you-style-new thank-you-user-name-txt">Thank you {{groupRenewDetails[0].FirstName}} {{groupRenewDetails[0].LastName}} !</div>
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pad-l-r-0 d-flex" *ngIf="groupRenewDetails.length != 0">
+                    <div class="col-lg-1 col-md-1 col-sm-1 d-none d-md-block pad-l-r-0">
+                        <img src="assets/images/new-renew/green-tick.svg">
+                    </div>
+                    <div class="col-lg-7 col-md-11 col-sm-11 col-xs-11 pad-l-r-0">
+                        <div class="we-received-payment-txt">We received your payment and renewed your policy</div>
+                    </div>
+                </div>
+                <img class="download-img-width" src="assets/images/new-renew/header-bg.png">
+            </div>
+            <div class="col-lg-1 col-md-1 col-sm-1  d-none d-md-block">
+                <div class="thank-you-section-mar-right"></div>
+            </div>
+            <div class="col-lg-7 col-md-7 col-sm-12 col-xs-12 pad-l-r-0">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 column-padding-new" >
+             
+                    <ngb-accordion [closeOthers]="true" #acc="ngbAccordion" activeIds="static-0">
+                        <ngb-panel *ngFor="let groupRenewDetails of groupRenewDetails; let i = index"  id="{{'static-' + i}}"> 
+                            <ng-template ngbPanelTitle>
+                                <h2 class="panel-title">{{groupRenewDetails.ProductName}}</h2>
+                                <h2 class="panel-title">₹ {{groupRenewDetails.Premium | INR}}</h2>
+                              </ng-template>
+                            <ng-template   ngbPanelContent>
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 thank-you-page-grey-bg">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 thank-you-white-bg">
+                                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 pad-l-r-0">
+                                        <div class="activ-health-brown-clr-txt">{{groupRenewDetails.ProductName}}</div>
+                                        <div class="premium-enhanced-txt">{{groupRenewDetails.PlanName}}</div>
+                                    </div>
+        
+                                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 pad-l-r-0">
+                                        <div class="premium-blck-txt">Premium</div>
+                                        <div class="premium-amt-brown">₹ {{groupRenewDetails.Premium | INR}}</div>
+                                    </div>
+                                </div>
+        
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pad-l-r-0 policy-date-section-pad-top">
+                                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 pad-l-r-0">
+                                        <div class="policy-start-date-txt">Policy Start Date</div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 pad-l-r-0">
+                                        <div class="policy-date-txt-brown">{{newDateFormat | date : "fullDate"}}</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pad-l-r-0 policy-date-section-pad-top" >
+                                    <!--  *ngIf="groupRenewDetails[0].StpFlag=='STP'" -->
+                                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 pad-l-r-0">
+                                        <div class="policy-start-date-txt">New Policy Number</div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 pad-l-r-0">
+                                        <div class="policy-date-txt-brown">{{groupRenewDetails.PolicyNumber}}</div>
+                                    </div>
+                                </div>
+        
+                                <div *ngIf="groupRenewDetails.StpFlag=='NSTP'" class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pad-l-r-0 policy-date-section-pad-top">
+                                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 pad-l-r-0">
+                                        <div class="policy-start-date-txt">Proposal Number</div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 pad-l-r-0">
+                                        <div class="policy-date-txt-brown">{{groupRenewDetails.ProposalNumber}}</div>
+                                    </div>
+                                </div>
+        
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pad-l-r-0 policy-date-section-pad-top">
+                                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 pad-l-r-0">
+                                        <div class="policy-start-date-txt">Receipt ID</div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 pad-l-r-0">
+                                        <div class="policy-date-txt-brown">{{groupRenewDetails.ReceiptId}}</div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pad-l-r-0 d-flex" *ngIf="groupRenewDetails.length != 0">
+                                    <div class="col-lg-3 col-md-3 col-sm-3 col-xs-5 pad-l-r-0 d-flex pull-right">
+                                        <a href="javascript:void(0);" class="download-recepit-btn" (click)="downloadReceipt(groupRenewDetails)">Download Receipt <img src="assets/images/new-renew/square-download.svg"></a>
+                                    </div>
+                                </div>
+                            </div>
+                          </ng-template>
+                        </ngb-panel>
+                       
+                    </ngb-accordion>
+
+                    <!-- <div class="col-lg-10 col-md-11 col-sm-12 col-xs-12 thank-you-page-grey-bg">
+                        <div class="pending-text">
+                            Thank you for renewing your policy. We have received your payment, however presently we are unable to generate new policy because of some technical issue. 
+                            Your policy details and payment is safe with us, we shall generate your new policy  and communicate the details of the same with you soon.
+                        </div>
+                    </div>
+                    <div class="col-lg-10 col-md-11 col-sm-12 col-xs-12 thank-you-page-grey-bg" *ngIf="renewPaymentTS == 'success' && RenewPolicyGeneratedFlag == 'no'">
+                        <div class="pending-text">
+                            Thank you for renewing your policy. We have received your payment, however presently we are unable to generate new policy because of some technical issue. 
+                            Your policy details and payment is safe with us, we shall generate your new policy  and communicate the details of the same with you soon.  
+                        </div>
+                    </div> -->
+                    <!-- Emandate Message -->
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pad-l-r-0 rate-your-experience-sec-pad-top" >
+                        <!-- <a class="emandate-Link" href="assets/Group-Renew-thank-you/Download-COI-Process.pdf" target="_blank" > click here </a> -->
+                        <p class="rate-your-experience-txt" style="font-weight: 400;text-align: left;">Congratulations! Your cover is successfully renewed. Your renewed COI no. {{certificateNo}} will be sent to your registered contact details shortly. Please use mentioned COI no. for all transactions.</p>
+                    </div>
+                    
+                    <!-- End of Emandate Message -->
+                    <div class="col-lg-10 col-md-11 col-sm-12 col-xs-12 pad-l-r-0 rate-your-experience-sec-pad-top">
+                        <div class="rate-your-experience-txt">Rate your Renewal Experience</div>
+
+                        <div class="row  pad-l-r-0 star-section-pad-top">
+              
+                            <div class="col-lg-9 col-md-9 col-sm-12 col-xs-12 pl-2 pad-l-r-0 ">
+                                <fieldset class="rating">
+                                    <input type="radio" id="star10" name="rating" value="10" />
+                                    <label class = "full" for="star10"  title="10 stars" (click)="selectStar('10')"></label>
+                                    <input type="radio" id="star10half" name="rating" value="9 and a half" /><label class="half" for="star10half" title="9 and a half" (click)="selectStar('9.5')"></label>
+
+                                    <input type="radio" id="star9" name="rating" value="9" />
+                                    <label class = "full" for="star9" title="9 stars" (click)="selectStar('9')"></label>
+                                    <input type="radio" id="star9half" name="rating" value="8 and a half" /><label class="half" for="star9half" title="8 and a half" (click)="selectStar('8.5')"></label>
+
+                                    <input type="radio" id="star8" name="rating" value="8" />
+                                    <label class = "full" for="star8"  title="8 stars" (click)="selectStar('8')"></label>
+                                    <input type="radio" id="star8half" name="rating" value="7 and a half" /><label class="half" for="star8half" title="7 and a half" (click)="selectStar('7.5')"></label>
+
+                                    <input type="radio" id="star7" name="rating" value="7" />
+                                    <label class = "full" for="star7"  title="7 stars" (click)="selectStar('7')"></label>
+                                    <input type="radio" id="star7half" name="rating" value="6 and a half" /><label class="half" for="star7half" title="6 and a half" (click)="selectStar('6.5')"></label>
+
+                                    <input type="radio" id="star6" name="rating" value="6" />
+                                    <label class = "full" for="star6"  title="6 stars"(click)="selectStar('6')"></label>
+                                    <input type="radio" id="star6half" name="rating" value="5 and a half" /><label class="half" for="star6half" title="5 and a half" (click)="selectStar('5.5')"></label>
+
+                                    <input type="radio" id="star5" name="rating" value="5" />
+                                    <label class = "full" for="star5" title="5 stars" (click)="selectStar('5')"></label>
+                                    <input type="radio" id="star5half" name="rating" value="4 and a half" /><label class="half" for="star5half" title="4 and a half" (click)="selectStar('4.5')"></label>
+
+                                    <input type="radio" id="star4" name="rating" value="4" />
+                                    <label class = "full" for="star4" title="4 stars" (click)="selectStar('4')"></label>
+                                    <input type="radio" id="star4half" name="rating" value="3 and a half" /><label class="half" for="star4half" title="3 and a half" (click)="selectStar('3.5')"></label>
+
+                                    <input type="radio" id="star3" name="rating" value="3" />
+                                    <label class = "full" for="star3" title="3 stars" (click)="selectStar('3')"></label>
+                                    <input type="radio" id="star3half" name="rating" value="2 and a half" /><label class="half" for="star3half" title="2 and a half" (click)="selectStar('2.5')"></label>
+
+                                    <input type="radio" id="star2" name="rating" value="2" />
+                                    <label class = "full" for="star2" title="2 stars" (click)="selectStar('2')"></label>
+                                    <input type="radio" id="star2half" name="rating" value="1 and a half" /><label class="half" for="star2half" title="1 and a half stars"(click)="selectStar('1.5')"></label>
+
+                                    <input type="radio" id="star1" name="rating" value="1" />
+                                    <label class = "full" for="star1" title="1 stars" (click)="selectStar('1')"></label>
+                                    <input type="radio" id="starhalf" name="rating" value="half" /><label class="half" for="starhalf" title="half stars" (click)="selectStar('0.5')"></label>
+                                </fieldset>
+                            </div>
+                            <div class="col-lg-3 col-md-3 col-sm-12 col-xs-12 pl-3 text-right pad-l-r-0">
+                                <div class="it-was-good-txt">It was good!</div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pad-l-r-0" [formGroup]="form">
+                            <textarea class="form-control experience-textarea" rows="5" id="comment" formControlName="description" [(ngModel)] = "description" placeholder="Tell us more about your experience"></textarea>
+                            <a href="javascript:void(0);" (click)="submitReview(description)"  class="btn thank-you-submit-btn" >Submit</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<app-alert-swipe></app-alert-swipe>

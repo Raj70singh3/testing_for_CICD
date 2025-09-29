@@ -1,0 +1,118 @@
+
+/* Alert Popup */
+
+.alert-swipe {
+    position: fixed;
+    z-index: 99999999;
+    bottom: 10px;
+    right: -300px;
+    width: 300px;
+    -webkit-box-shadow: 0px 0px 10px -2px rgba(0, 0, 0, 0.75);
+    -moz-box-shadow: 0px 0px 10px -2px rgba(0, 0, 0, 0.75);
+    box-shadow: 0px 0px 10px -2px rgba(0, 0, 0, 0.75);
+    -webkit-transition: all 500ms cubic-bezier(0.600, -0.280, 0.735, 0.045);
+   -moz-transition: all 500ms cubic-bezier(0.600, -0.280, 0.735, 0.045);
+    -ms-transition: all 500ms cubic-bezier(0.600, -0.280, 0.735, 0.045);
+     -o-transition: all 500ms cubic-bezier(0.600, -0.280, 0.735, 0.045);
+        transition: all 500ms cubic-bezier(0.600, -0.280, 0.735, 0.045);
+}
+
+.alert-swipe.success,
+.alert-swipe.error {
+    right: 10px;
+    -webkit-transition: all 400ms cubic-bezier(0.175, 0.885, 0.320, 1.3000);
+   -moz-transition: all 400ms cubic-bezier(0.175, 0.885, 0.320, 1.3000);
+    -ms-transition: all 400ms cubic-bezier(0.175, 0.885, 0.320, 1.3000);
+     -o-transition: all 400ms cubic-bezier(0.175, 0.885, 0.320, 1.3000);
+        transition: all 400ms cubic-bezier(0.175, 0.885, 0.320, 1.3000);
+}
+
+.alert-border {
+    background-color: #f9c45b;
+    display: flex;
+}
+
+.alert-swipe.success .alert-border {
+    border: solid 0.5px #f7a500;
+    background-color: #fff;
+}
+
+.alert-swipe.error .alert-border {
+    border: solid 0.5px #c7222a;
+    background-color: #fff;
+}
+
+.alert-img-bg {
+    position: relative;
+    min-height: 55px;
+    width: 10%;
+    box-shadow: 0 1.5px 5px 0 rgba(0, 0, 0, 0.14);
+}
+
+.alert-swipe.success .alert-img-bg {
+    background-color: #f7a500;
+}
+
+.alert-swipe.error .alert-img-bg {
+    background-color: #c7222a;
+}
+
+.alert-swipte-left-img {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.alert-swipe.success .alert-img {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.alert-swipe.error .alert-error-img {
+    display: block;
+}
+
+.member-success-text {
+    font-family: PF-Handbook-Pro-Regular;
+    font-size: 16.5px;
+    font-weight: normal;
+    font-style: normal;
+    font-stretch: normal;
+    line-height: normal;
+    letter-spacing: normal;
+    text-align: left;
+    color: #4b4b4b;
+    padding: 15px;
+}
+
+.member-success-text ul li {
+    display: block;
+}
+
+.alert-pad-l-r-0 {
+    padding: 0;
+}
+
+.alert-text-display{
+    width: 90%;
+}
+
+.alert-close-img {
+    float: right;
+    padding-right: 5px;
+    padding-top: 5px;
+    display: none;
+}
+
+.alert-swipe.success .yellow-close-img {
+    display: block;
+}
+
+.alert-swipe.error .red-close-img {
+    display: block;
+}
+
+/* End of alert popup */

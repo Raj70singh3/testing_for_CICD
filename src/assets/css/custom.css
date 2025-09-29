@@ -1,0 +1,322 @@
+.parent-div{
+    padding: 0 48px
+}
+
+
+.mat-dialog-container{
+    padding: 0px!important;
+}
+.mat-raised-button{
+    min-width: 100px!important;
+}
+
+/* Modal Styling */
+
+.app-modal {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 9999999;
+}
+
+.app-modal .modal-dialog {
+    margin: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 600px;
+    max-width: 95%;
+    transform: translate(-50%, -50%) !important;
+}
+
+.modal-content {
+    border: none;
+    border-radius: 0;
+}
+
+.custom-construct-overlay {
+    pointer-events: none;
+}
+
+.app-modal .modal-header {
+    background-color: #fff;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    padding: 12px 30px;
+    border: none;
+}
+
+.app-modal .add-member-btns .btn {
+    width: 100%;
+}
+
+.app-modal .add-member-btns {
+    display: inline-block;
+}
+
+.app-modal .modal-body {
+    max-height: calc(100vh - 191px);
+    overflow: auto;
+    padding: 15px;
+}
+
+.app-modal .modal-body p,
+.app-modal .modal-body .modal-bind-text,
+.app-modal .modal-body .modal-bind-text li {
+    font-size: 16px;
+    font-family: "PF-Encore-Sans-Pro-Regular";
+    line-height: 1.4;
+}
+
+.app-modal .modal-hdr-txt {
+    font-family: "PF-Handbook-Pro-Regular";
+    letter-spacing: 0.2px;
+    text-align: left;
+    color: #000;
+    font-size: 22px;
+    line-height: 1.17;
+}
+
+.app-modal .modal-save-btn {
+    cursor: pointer;
+    color: #fff;
+    width: auto;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .12);
+    background-color: #694743;
+    border: transparent;
+    padding: 6px 40px;
+    border-radius: 2px;
+    font-size: 16px;
+    letter-spacing: .2px;
+    text-align: center;
+    position: relative;
+    pointer-events: auto;
+}
+
+.app-modal .modal-footer .modal-save-btn {
+    margin: 0;
+}
+
+.app-modal .modal-footer .modal-save-btn:active,
+.app-modal .modal-footer .modal-save-btn:focus {
+    background: #ccc;
+    color: #694743;
+    outline: none;
+}
+
+.bg-white {
+    color: #000000 !important;
+    background-color: #f2f3f6 !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.12) !important;
+    border: solid 0.5px #cfcfcf !important;
+}
+
+.app-input .radio-label-spacing {
+    font-family: "PF-Handbook-Pro-Regular";
+    font-size: 18px;
+    font-weight: 500;
+    color: #6c7174;
+    padding-left: 10px;
+    position: relative;
+    top: 1px;
+}
+
+.app-modal button.close {
+    background-color: #5a5a5a!important;
+    color: #fff;
+    float: right;
+    opacity: 2;
+    text-shadow: none;
+    font-size: 21px;
+    font-weight: 700;
+    margin: -13px -30px;
+    padding: 8px 11px;
+    pointer-events: auto;
+}
+
+
+.app-modal .delete-option {
+    border: none;
+    background: #c7222a;
+    padding: 1px 5px 0 5px;
+    border-radius: 2px;
+}
+
+.app-modal .delete-option img {
+    height: 10px;
+}
+
+.app-modal table td,
+.app-modal table th {
+    border: 0 !important;
+}
+
+.app-modal table th label {
+    font-size: 16px;
+    text-transform: uppercase;
+    color: #777;
+    font-weight: normal;
+}
+
+.app-modal .app-close-modal {
+    height: 14px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.app-input>input[type=radio]:checked+label>i.default:before,
+.app-input>input[type=checkbox]:checked+label>i.default:before {
+    background-color: #c7222a !important;
+}
+
+.app-input>input[type=radio]:checked+label>i.default:after,
+.app-input>input[type=checkbox]:checked+label>i.default:after {
+    border: 1px solid #c7222a !important;
+}
+
+.app-input>input[type=radio]:checked+.radio-label-spacing,
+.app-input>input[type=checkbox]:checked+.radio-label-spacing {
+    color: #c7222a;
+}
+
+.app-modal table th,
+.app-modal table td {
+    vertical-align: middle !important;
+}
+
+.app-modal .modal-close-btn {
+    height: 12px;
+    margin-top: 5px;
+}
+
+.sum-insured-members-block-dropdown input {
+    font-size: 14px;
+    background-color: #f2f3f6 !important;
+    padding: 5px 10px;
+    border: none !important;
+    border-left: solid 0.5px #e5e5e5 !important;
+    border-top: solid 0.5px #e5e5e5 !important;
+    border-bottom: solid 0.5px #e5e5e5 !important;
+    box-shadow: none !important;
+    border-radius: 0;
+}
+
+.sum-insured-members-block-dropdown input:focus,
+.sum-insured-members-block-dropdown input:active,
+.sum-insured-members-block-dropdown input:hover {
+    box-shadow: none !important;
+}
+
+.sum-insured-members-block-dropdown .input-group-addon {
+    font-family: "PF-Handbook-Pro-Regular";
+    font-size: 12px;
+    letter-spacing: 0.1px;
+    text-align: left;
+    color: #6c7174;
+    background-color: #f2f3f6 !important;
+    border: none !important;
+    border-right: solid 0.5px #e5e5e5 !important;
+    border-top: solid 0.5px #e5e5e5 !important;
+    border-bottom: solid 0.5px #e5e5e5 !important;
+    border-radius: 0;
+}
+
+.sum-insured-members-block-dropdown .input-group {
+    width: 130px;
+}
+
+.app-modal .modal-combo-txt-hcb {
+    font-family: "PF-Handbook-Pro-Regular";
+    font-size: 18px;
+    font-weight: normal;
+    font-style: normal;
+    font-stretch: normal;
+    line-height: normal;
+    letter-spacing: 0.2px;
+    text-align: left;
+    color: #6c7174;
+}
+
+.app-modal .open>.dropdown-menu {
+    width: 200px;
+    min-width: initial;
+    position: fixed;
+    top: auto;
+    left: auto;
+    z-index: 100;
+}
+
+.app-modal .chk-modal-data {
+    padding-top: 10px;
+}
+
+.app-modal .earn-mem-bene-lbl-txt {
+    padding-top: 5px;
+}
+
+.app-modal .modal-footer {
+    border: none;
+}
+
+/* End of modal Styling */
+
+
+/* Alert Box Modal Styling */
+
+#alertBoxModal .modal-dialog {
+    width: 550px;
+    z-index: 1;
+    pointer-events: none;
+}
+#alertBoxModal .hiliModel{
+    pointer-events: auto!important;
+}
+
+
+#alertBoxModal.information-modal .modal-dialog{
+    width: 80%;
+}
+
+#alertBoxModal .app-modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+#alertBoxModal.information-modal td,
+#alertBoxModal.information-modal th{
+    border: 1px solid #ddd !important;
+}
+
+.modal-bind-text ul {
+    list-style: square;
+    padding-left: 40px;
+}
+
+.modal-bind-text ul li {
+    display: block;
+    padding-bottom: 5px;
+    position: relative;
+}
+
+.modal-bind-text ul li:before {
+    position: absolute;
+    content: "";
+    height: 8px;
+    width: 8px;
+    left: -18px;
+    top: 4px;
+    border-radius: 1px;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+/* End of alert box modal styling */
+
+
+.loader-style-view{
+    height: 90px;
+}

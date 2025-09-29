@@ -1,0 +1,409 @@
+<!--
+    Page: Group Renewal Landing
+	Author: Sunny Khatri & Pooja Rajput 
+    Date: 10-08-2021
+-->
+
+<div class="container-fluid view-member-landing pad-l-r-0">
+    <!-- Desktop View -->
+    <div class="col-lg-12 col-md-12 col-sm-12 d-none d-md-flex renewal-level-main" [formGroup]="form">
+
+        <div class="col-lg-7 col-md-7 col-sm-6 col-xs-12 renewal-level-left-section pad-l-0">
+            <h1 class="select-policy-txt">Please proceed by clicking on Pay Premium
+                <!-- <span *ngIf="selectedPolicyDetails.ProductName != 'Group Activ Secure'">alter</span> -->
+                <!-- <span>renew</span> -->
+            </h1>
+
+            <!-- <div class="select-policy-sub-txt">Once
+                selected, you can change further details on the right hand side</div> -->
+            <div class="active-secure-block col-lg-12 col-md-12 col-sm-12 p-0" *ngFor="let policy of policyDetails">
+                <div class="active-secure-heading">
+                    <div class="active-secure-head-big-text">
+                        {{policy.ProductName}}
+                        <label class="active-secure-head-small-text">
+                            {{policy.Certificate_number}}
+                        </label>
+                    </div>
+                    <!-- <div class="checkbox-action-block policy-main-land-label policy-selection-checkbox">
+                        <input type="radio" class="policy-CheckBox" ([ngModel])="policySelected"
+                            value="{{policy.PolicyNumber}}" id="myCheckbox{{$index}}" />
+                        
+                        <label for="myCheckbox{{$index}}"></label>
+                    </div> -->
+                </div>
+                <div class="active-secure-body col-lg-12 col-md-12 col-sm-12" style="display: flex;">
+                    <div class="col-lg-4 col-md-4 col-sm-4 p-0">
+                        <div class="active-secure-title">Proposer Name </div>
+                        <div class="active-secure-data mb-6">{{policy.NameOfTheProposer}}</div>
+                        <div class="active-secure-title">Policy Start-End Date</div>
+                        <div class="active-secure-data">{{policy.PolicyStartDate}} - {{policy.PolicyExpiryDate}}</div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 p-0">
+                        <div class="active-secure-title">Members</div>
+                        <div *ngFor="let member of policy.Members" class="active-secure-data mb-1">{{member.Name}}</div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 p-0">
+                        <div class="active-secure-title">Master Policy Number</div>
+                        <div>
+                            <label class="active-secure-data">
+                                {{policy.MasterPolicyNumber}}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="active-secure-footer col-lg-12 col-md-12 col-sm-12" style="display: flex;">
+                    <div class="col-lg-4 col-md-4 col-sm-4 p-0">
+                        <div class="active-secure-title">Current Sum Insured</div>
+                        <div class="active-secure-data mb-6"
+                            *ngIf="policy.SumInsuredType == 'Individual' || policy.SumInsuredType == 'Family Floater'">
+                            <i class="fa fa-rupee rupee_icon"></i> {{policy.Members[0].SumInsured | INR}}
+                        </div>
+
+                    </div>
+                    <div [hidden]="!(policy.Members[0].CB > 0)" class="col-lg-4 col-md-4 col-sm-4 p-0">
+                        <div class="active-secure-title">NCB Amount </div>
+                        <div class="active-secure-data mb-6"><i class="fa fa-rupee rupee_icon"></i>
+                            {{policy.Members[0].CB | INR}}</div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 p-0">
+                        <div class="active-secure-title">Premium Amount </div>
+                        <div class="active-secure-data mb-6"><i class="fa fa-rupee rupee_icon"></i>
+                            {{policy.RenewalGrossPremium | INR}}</div>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 p-0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="active-secure-block col-lg-12 col-md-12 col-sm-12 p-0" [formGroup]="form" [hidden]="showDetail">
+                <div class="active-secure-heading">
+                    <div class="active-secure-head-big-text">
+                        Proposer Details
+                    </div>
+                </div>
+                <div class="active-secure-body row" style="display: flex; padding: 10px 30px;">
+                    <div class="col-lg-4  col-md-4 p-0 ">
+                        <label class="active-secure-label">Proposer Email Address <span
+                                class="any-two-red-clr">*</span></label>
+                    </div>
+                    <div class="col-lg-8 col-md-8  p-0 ">
+                        <input type="text" class="form-control textbox-style input-text-style"
+                            formControlName="emailAddress" [(ngModel)]="emailAddress"
+                            placeholder="Proposer Email Address">
+                    </div>
+                </div>
+                <div class="active-secure-body row" style="display: flex; padding: 10px 30px;">
+                    <div class="col-lg-4  col-md-4 p-0 ">
+                        <label class="active-secure-label">Proposer Mobile Number <span
+                                class="any-two-red-clr">*</span></label>
+                    </div>
+                    <div class="col-lg-8 col-md-8  p-0 ">
+                        <input type="text" class="form-control textbox-style input-text-style" minlength="10"
+                            formControlName="mobileNumber" [(ngModel)]="mobileNumber" maxlength="10" appNumberOnly
+                            placeholder="Proposer Mobile Number">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 policy-tenure-bg" [formGroup]="form" [hidden]="Ewflag">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pad-l-r-0 white-bg-box">
+                    <label style="left: 0;" class="container-new">Use Health Returns of <span
+                            class="checkbox-pink-txt">₹ {{HRAmount}}</span>
+                        <input type="checkbox" formControlName="isActive" [(ngModel)]="isActive" [checked]="isActive"
+                            (change)="updateSumInsured(isActive)" name="healthreturn">
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+                <div class="row pad-l-r-0">
+                    <div class="col-lg-6 col-md-12 downloadNotice-ui-b">
+                        <a href="javascript:void(0);" class="btn download-renewal-notice-btn "
+                            (click)="DownloadRenewalNotice()">
+                            Download Notice
+                        </a>
+                    </div>
+                    <div class="col-lg-6 col-md-12 downloadNotice-ui-t">
+                        <a href="javascript:void(0);" class="btn pay-premium-button pay-premium-btn"
+                            (click)="selectPaymentMode()">
+                            Pay Premium <span>₹
+                                {{totalPreminum | INR}} </span><img src="assets/images/new-renew/right-white-arrow.svg">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="row pad-l-r-0" [hidden]="!Ewflag">
+                <div class="col-lg-6 col-md-12 downloadNotice-ui-b">
+                    <a href="javascript:void(0);" class="btn download-renewal-notice-btn "
+                        (click)="DownloadRenewalNotice()">
+                        Download Notice
+                    </a>
+                </div>
+                <div class="col-lg-6 col-md-12 downloadNotice-ui-t">
+                    <a href="javascript:void(0);" class="btn pay-premium-button pay-premium-btn"
+                        (click)="selectPaymentMode()">
+                        Pay Premium <span>₹
+                            {{totalPreminum | INR}} </span><img style="float: right; margin-left: 15px;"
+                            src="assets/images/new-renew/right-white-arrow.svg">
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- End of Desktop View -->
+
+    <!------------------------------ Select Payment Mode Modal ---------------------------------->
+    <div class="modal fade" [formGroup]="form" [hidden]="!showPaymentModeModal" [ngClass]="{'in': showHealthMiModal }">
+        <div class="modal-dialog remove-user-modal">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pad-l-r-0 modal-content">
+                <button type="button" class="close close-grey-bg"
+                    (click)="showPaymentModeModal = false">&times;</button>
+                <!-- <div class="are-you-sure-ttl">
+                    Select Payement Mode
+                </div> -->
+                <div class=" col-lg-10 col-xs-12 pad-l-r-0 pad-top-bot-model">
+                    <div>
+                        <label class="radio-btn tenure-radio">
+                            <span class="lbl-txt">Auto Payments through Netbanking/Cards</span>
+                            <input name="pgPaymentMode" type="radio" formControlName="pgPaymentMode"
+                                [(ngModel)]="pgPaymentMode" value="emandate_normal">
+                            <span class="checkmark"></span>
+                        </label><br>
+                        <label class="radio-btn tenure-radio">
+                            <span class="lbl-txt">Make payment using Credit Card/Debit Card/Net-banking/UPI</span>
+                            <input name="pgPaymentMode" type="radio" formControlName="pgPaymentMode"
+                                [(ngModel)]="pgPaymentMode" value="normal">
+                            <span class="checkmark"></span>
+                        </label><br>
+                        <!-- <label ng-show="showThirdTenureVal" class="radio-btn tenure-radio">
+                        <span class="lbl-txt">Standing Instructions on credit card</span>
+                        <input name="pgPaymentMode" type="radio" formControlName="pgPaymentMode"  [(ngModel)]="pgPaymentMode" value="cards">
+                        <span class="checkmark"></span>
+                    </label> -->
+                    </div>
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pad-l-r-0">
+                    <a href="javascript:void(0);" class="btn cancel-red-bdr-btn" (click)="requestPgURL();">Proceed To
+                        Payment</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!------------------------------ End of Select Payment Mode Modal ---------------------------------->
+
+    <!--------------------------------View member detail-------------------------------------------->
+    <!-- <div class="modal fade" [formGroup]="form" [style.display]="viewMember ? 'block' : 'none'"   [ngClass]="{'in': showHealthMiModal }">
+        <div class="modal-dialog remove-user-modal">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pad-l-r-0 modal-content">
+                   
+                        <ul class="member-detail-ul" [style.display]="viewMember ? 'block' : 'none'" >
+                        <li class="large-tooltip-li"*ngFor="let member of insuredMembers">{{member.Name}}</li>
+                         <span   class="pop-close member-detail-close" (click)="viewMembers('pop-close');">×</span>
+                        </ul>
+                    
+            </div>
+        </div>
+    </div> -->
+
+    <!----------------------------------view member detail end-------------------------------------->
+
+    <!-- Mobile View -->
+    <div class="col-xs-12 col-xs-12 d-flex d-md-none new-renewal-landing-mobile ">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 page-padding grey-page-background card-page">
+            <div class="header-ttl">Select Which Policy to <span>Renew</span>
+
+            </div>
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pad-l-r-0 ">
+                <div class="accordion  pointerCursor renewal-level-main" id="accordionExample">
+                    <ngb-accordion #acc="ngbAccordion" [closeOthers]="true" activeIds="static-0"
+                        class="active-secure-block active-secure-heading">
+                        <ngb-panel class="active-secure-head-big-text pull-left "
+                            *ngFor="let policy of policyDetails; let i = index" id="{{'static-' + i}}"
+                            title="{{policy.ProductName}} - {{policy.Certificate_number}}">
+                            <div class="active-secure-title">Premium Amount </div>
+                            <!-- <div class="active-secure-data mb-6"><i class="fa fa-rupee rupee_icon"></i>₹
+                            {{policy.UpdatedGrossPremium | INR}}</div> -->
+                            <ng-template ngbPanelContent>
+                                <div class="active-secure-body">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 p-0">
+                                        <div class="d-flex justify-content-between">
+                                            <div class="active-secure-title">Proposer Name </div>
+                                            <div class="active-secure-data mb-6">{{policy.NameOfTheProposer}}</div>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <div class="active-secure-title">Policy Date</div>
+                                            <div class="active-secure-data">{{policy.PolicyStartDate}} -
+                                                {{policy.PolicyExpiryDate}}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 p-0">
+                                        <div class="d-flex justify-content-between">
+                                            <div class="active-secure-title">Members</div>
+                                            <!-- <div *ngFor="let member of insuredMembers" class="active-secure-data mb-1">{{member.Name}}</div> -->
+                                            <div class="active-secure-data view-member-detail mb-1"
+                                                (click)="viewMembers('custom-popover');">View Member details
+                                            </div>
+                                            <div class="modal fade" [formGroup]="form"
+                                                [ngClass]="{'in': showHealthMiModal }"
+                                                [style.display]="viewMember ? 'block' : 'none'">
+                                                <div class="modal-dialog remove-user-modal">
+                                                    <div
+                                                        class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pad-l-r-0 modal-content view-user-detail-popup">
+                                                        <ul class="member-detail-ul"
+                                                            *ngFor="let member of policy.Members">
+                                                            <li class="large-tooltip-li">{{member.Name}}
+                                                            </li>
+                                                            <span class="pop-close member-detail-close"
+                                                                (click)="viewMembers('pop-close');">×</span>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- <div class="custom-popover large-tooltip" >
+                                       <ul class="custom-tooltip-text" [style.display]="viewMember ? 'block' : 'none'" >
+                                       <li class="large-tooltip-li"*ngFor="let member of insuredMembers">{{member.Name}}</li>
+                                        <span   class="pop-close" (click)="viewMembers('pop-close');">×</span>
+                                       </ul>
+                                    </div> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 p-0">
+                                        <div class="d-flex justify-content-between">
+                                            <div class="active-secure-title">Master Policy Number</div>
+                                            <div>
+                                                <label class="active-secure-data">
+                                                    {{policy.MasterPolicyNumber}}
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="active-secure-footer ">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 p-0 d-flex justify-content-between">
+                                        <div class="active-secure-title">Current Sum Insured</div>
+                                        <div class="active-secure-data mb-6"
+                                            *ngIf="policy.SumInsuredType == 'Individual' || policy.SumInsuredType == 'Family Floater'">
+                                            <i class="fa fa-rupee rupee_icon"></i>{{policy.Members[0].SumInsured |
+                                            INR}}
+                                        </div>
+
+                                    </div>
+                                    <div [hidden]="!(policy.Members[0].CB > 0)"
+                                        class="col-lg-12 col-md-12 col-sm-12 p-0">
+                                        <div class="active-secure-title">NCB Amount </div>
+                                        <div class="active-secure-data mb-6"><i class="fa fa-rupee rupee_icon"></i> ₹
+                                            {{policy.Members[0].CB | INR}}</div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 col-sm-12 p-0 d-flex justify-content-between">
+                                        <div class="active-secure-title">Premium Amount </div>
+                                        <div class="active-secure-data mb-6"><i class="fa fa-rupee rupee_icon"></i>
+                                            {{policy.RenewalGrossPremium | INR}}</div>
+                                    </div>
+                                    <!-- <div class="col-lg-4 col-md-4 col-sm-4 p-0">
+                        </div> -->
+                                </div>
+                            </ng-template>
+
+                        </ngb-panel>
+
+                    </ngb-accordion>
+                    <ngb-accordion #acc="ngbAccordion" [closeOthers]="true" activeIds="static-0"
+                        class="active-secure-block active-secure-heading" [hidden]="showDetail" [formGroup]="form">
+                        <ngb-panel class="active-secure-head-big-text pull-left " title="Proposer Detail" id="static-0">
+                            <!-- <div class="active-secure-title">Premium Amount </div> -->
+                            <!-- <div class="active-secure-data mb-6"><i class="fa fa-rupee rupee_icon"></i>₹
+                            {{policy.UpdatedGrossPremium | INR}}</div> -->
+                            <ng-template ngbPanelContent>
+                                <div class="active-secure-body">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 p-0">
+                                        <div class="active-secure-body row">
+                                            <div class="col-lg-4  col-md-12 p-0 ">
+                                                <label class="active-secure-label">Proposer Email Address <span
+                                                        class="any-two-red-clr">*</span></label>
+                                            </div>
+                                            <div class="col-lg-8 col-md-12  p-0 ">
+                                                <input type="text" class="form-control textbox-style input-text-style"
+                                                    formControlName="emailAddress" [(ngModel)]="emailAddress"
+                                                    placeholder="Proposer Email Address">
+                                            </div>
+                                        </div>
+                                        <div class="active-secure-body row">
+                                            <div class="col-lg-4  col-md-12 p-0 ">
+                                                <label class="active-secure-label">Proposer Mobile Number <span
+                                                        class="any-two-red-clr">*</span></label>
+                                            </div>
+                                            <div class="col-lg-8 col-md-12 p-0 ">
+                                                <input type="text" class="form-control textbox-style input-text-style"
+                                                    minlength="10" formControlName="mobileNumber"
+                                                    [(ngModel)]="mobileNumber" maxlength="10" appNumberOnly
+                                                    placeholder="Proposer Mobile Number">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="active-secure-footer ">
+
+                                </div>
+                            </ng-template>
+
+                        </ngb-panel>
+
+                    </ngb-accordion>
+                </div>
+
+            </div>
+
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 policy-tenure-bg" [formGroup]="form" [hidden]="Ewflag">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 pad-l-r-0 white-bg-box">
+                    <label style="left: 0;" class="container-new">Use Health Returns of <span
+                            class="checkbox-pink-txt">₹ {{HRAmount}}</span>
+                        <input type="checkbox" formControlName="isActive" [(ngModel)]="isActive" [checked]="isActive"
+                            (change)="updateSumInsured(isActive)" name="healthreturn">
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+                <div class="pad-l-r-0 renewal-level-main">
+                    <div class="col-xs-12 col-sm-12 mb-2">
+                        <a href="javascript:void(0);" class="btn download-renewal-notice-btn "
+                            (click)="DownloadRenewalNotice()">
+                            Download Notice
+                        </a>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 mb-2">
+                        <a href="javascript:void(0);" class="btn pay-premium-button pay-premium-btn"
+                            (click)="selectPaymentMode()">
+                            Pay Premium <div class="d-flex"><span>₹
+                                    {{totalPreminum | INR}} </span><img
+                                    src="assets/images/new-renew/right-white-arrow.svg" class="ml-2"></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pad-l-r-0 renewal-level-main" [hidden]="!Ewflag">
+                <div class="col-xs-12 col-sm-12 mb-2">
+                    <a href="javascript:void(0);" class="btn download-renewal-notice-btn "
+                        (click)="DownloadRenewalNotice()">
+                        Download Notice
+                    </a>
+                </div>
+                <div class="col-xs-12 col-sm-12 mb-2">
+                    <a href="javascript:void(0);" class="btn pay-premium-button pay-premium-btn"
+                        (click)="selectPaymentMode()">
+                        Pay Premium <div class="d-flex"><span>₹
+                                {{totalPreminum | INR}} </span><img src="assets/images/new-renew/right-white-arrow.svg"
+                                class="ml-2"></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End of Mobile View -->
+</div>
+<app-alert-swipe></app-alert-swipe>
+
+<!--
+    Page: Group Renewal Landing
+	Author: Sunny Khatri & Pooja Rajput 
+    Date: 10-08-2021
+-->
